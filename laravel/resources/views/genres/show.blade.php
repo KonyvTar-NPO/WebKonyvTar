@@ -13,7 +13,7 @@
 
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @forelse($genre->books as $book)
-                    <article class="flex flex-col p-5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                    <article class="flex flex-col p-5 bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-sm hover:shadow-md transition-shadow">
                         <h2 class="text-xl font-semibold text-black dark:text-gray-200">
                             <a href="{{ route('books.show', $book) }}" class="hover:underline">
                                 {{ $book->title }}

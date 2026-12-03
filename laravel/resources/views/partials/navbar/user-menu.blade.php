@@ -5,7 +5,7 @@
                 <a href="{{ route('profile.edit') }}" class="inline-flex items-center w-full p-2 hover:bg-gray-400 dark:hover:bg-gray-700 rounded">Profil</a>
             </li>
             <li>
-                <a href="#" class="inline-flex items-center w-full p-2 hover:bg-gray-400 dark:hover:bg-gray-700 rounded">Könyveim</a>
+                <a href="#" class="inline-flex items-center w-full p-2 hover:bg-gray-400 dark:hover:bg-gray-700 rounded">Kölcsönzések</a>
             </li>
             <li>
                 <!-- TODO: ha van új üzenet akkor (+{üzenetek száma}) a gomb szövege után: Chatek (+4) -->

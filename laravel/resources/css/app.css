@@ -16,8 +16,28 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer utilities {
+
+    html {
+        overflow: -moz-scrollbars-vertical;
+        overflow-y: scroll;
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #2d3748;
+    }
+
     :root {
         font-family: "PT Serif";
+        user-select: none;
     }
 
     .theme-transition {

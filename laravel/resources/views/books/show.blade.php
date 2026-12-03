@@ -34,6 +34,8 @@
                 <div><dt class="inline font-medium">ISBN:</dt> <dd class="inline">{{ $book->isbn }}</dd></div>
             </dl>
         </div>
+        <p class="font-bold w-max size-20 text-center">IDE LISTÁZD KI MELYIK KÖNYVTÉRBAN VANNAK </p>
+        <p class="font-bold w-max size-20 text-center">A MŰFAJ BUBORÉK LEGYEN A CÍM MELLETT </p>
     @endauth
 
 @endsection
