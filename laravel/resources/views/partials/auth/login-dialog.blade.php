@@ -8,7 +8,7 @@
         class="m-auto w-full max-w-md rounded-lg bg-gray-200 dark:bg-gray-900 p-0 shadow-xl backdrop:bg-black/60">
     <div class="relative p-6">
         <form method="dialog" class="absolute top-3 right-3">
-            <button class="text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white">✕</button>
+            <button class="text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white cursor-pointer">✕</button>
         </form>
 
         <h2 class="mb-4 text-2xl text-gray-900 dark:text-gray-200">Bejelentkezés</h2>
@@ -16,11 +16,11 @@
         {{-- tabs --}}
         <div class="mb-5 flex border-b border-gray-400 dark:border-gray-600" role="tablist">
             <button type="button" role="tab" data-tab="password" aria-selected="{{ $otpStep ? 'false' : 'true' }}"
-                    class="-mb-px flex-1 border-b-2 border-transparent py-2 text-sm text-gray-700 dark:text-gray-400 aria-selected:border-blue-600 aria-selected:text-blue-700 dark:aria-selected:text-blue-400">
+                    class="cursor-pointer -mb-px flex-1 border-b-2 border-transparent py-2 text-sm text-gray-700 dark:text-gray-400 aria-selected:border-blue-600 aria-selected:text-blue-700 dark:aria-selected:text-blue-400">
                 Jelszóval
             </button>
             <button type="button" role="tab" data-tab="otp" aria-selected="{{ $otpStep ? 'true' : 'false' }}"
-                    class="-mb-px flex-1 border-b-2 border-transparent py-2 text-sm text-gray-700 dark:text-gray-400 aria-selected:border-blue-600 aria-selected:text-blue-700 dark:aria-selected:text-blue-400">
+                    class="cursor-pointer -mb-px flex-1 border-b-2 border-transparent py-2 text-sm text-gray-700 dark:text-gray-400 aria-selected:border-blue-600 aria-selected:text-blue-700 dark:aria-selected:text-blue-400">
                 Kóddal
             </button>
         </div>
@@ -50,7 +50,7 @@
                 <input type="checkbox" name="remember" class="rounded border-gray-400"> Emlékezz rám
             </label>
 
-            <button type="submit" class="w-full rounded bg-blue-600 py-2 text-white hover:bg-blue-700">Bejelentkezés</button>
+            <button type="submit" class="cursor-pointer w-full rounded bg-blue-600 py-2 text-white hover:bg-blue-700">Bejelentkezés</button>
         </form>
 
         {{-- OTP LOGIN, step 1: ask for email --}}
@@ -65,7 +65,7 @@
                            class="w-full h-6.5 px-1 border-1 rounded border-gray-400 bg-white text-gray-900 dark:text-gray-100 dark:border-gray-400 dark:bg-gray-900">
                 </div>
 
-                <button type="submit" class="w-full rounded bg-blue-600 py-2 text-white hover:bg-blue-700">Kód küldése</button>
+                <button type="submit" class="cursor-pointer w-full rounded bg-blue-600 py-2 text-white hover:bg-blue-700">Kód küldése</button>
             </form>
         @else
             {{-- OTP LOGIN, step 2: enter the code --}}
@@ -86,7 +86,7 @@
                     @if ($isLogin) @error('code') <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p> @enderror @endif
                 </div>
 
-                <button type="submit" class="w-full rounded bg-blue-600 py-2 text-white hover:bg-blue-700">Ellenőrzés</button>
+                <button type="submit" class="cursor-pointer w-full rounded bg-blue-600 py-2 text-white hover:bg-blue-700">Ellenőrzés</button>
             </form>
         @endunless
 

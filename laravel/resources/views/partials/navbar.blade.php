@@ -21,10 +21,10 @@
         <div class="items-center px-20 md:px-0 justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-user">
             <ul class="font-medium flex flex-col gap-y-3 md:gap-y-0 px-20 md:p-0 mb-0 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0">
                 <li>
-                    <a href="#" class="inline px-6 py-3 text-base md:border-0">Könyvek</a>
+                    <a href="{{ route('books.index') }}" class="inline px-6 py-3 text-base md:border-0">Könyvek</a>
                 </li>
                 <li>
-                    <a href="#" class="inline px-6 py-3 text-base md:border-0">Könyvtárak</a>
+                    <a href="{{ route('libraries.index') }}" class="inline px-6 py-3 text-base md:border-0">Könyvtárak</a>
                 </li>
                 <li>
                     <a href="/about" class="inline px-6 py-3 text-base md:border-0">Rólunk</a>

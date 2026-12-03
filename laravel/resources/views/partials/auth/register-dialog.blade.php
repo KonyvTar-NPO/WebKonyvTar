@@ -2,7 +2,7 @@
         class="m-auto w-full max-w-md rounded-lg bg-gray-200 dark:bg-gray-900 p-0 shadow-xl backdrop:bg-black/60">
     <div class="relative p-6">
         <form method="dialog" class="absolute top-3 right-3">
-            <button class="text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white">✕</button>
+            <button class="cursor-pointer text-gray-600 hover:text-black dark:text-gray-400 dark:hover:text-white">✕</button>
         </form>
 
         <h2 class="mb-4 text-2xl text-gray-900 dark:text-gray-200">Csatlakozz!</h2>
@@ -26,7 +26,7 @@
             </label>
             @if (old('_form') === 'register') @error('gdpr_accepted') <p class="text-sm text-red-600 dark:text-red-400">{{ $message }}</p> @enderror @endif
 
-            <button type="submit" class="w-full rounded bg-blue-600 py-2 text-white hover:bg-blue-700">Regisztráció</button>
+            <button type="submit" class="cursor-pointer w-full rounded bg-blue-600 py-2 text-white hover:bg-blue-700">Regisztráció</button>
         </form>
 
         <p class="mt-4 text-center text-sm text-gray-800 dark:text-gray-300">

@@ -1,5 +1,9 @@
-{{-- styling for the input forms --}}
-@props(['name', 'label', 'type' => 'text', 'id' => null, 'form' => null, 'value' => null, 'bag' => 'default'])
+@props(['name', 'label', 'type' => 'text',
+    'id' => null,
+    'form' => null,
+    'value' => null,
+    'bag' => 'default'
+    ])
 @php $id ??= $name; @endphp
 
 <div>

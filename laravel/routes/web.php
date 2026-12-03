@@ -4,6 +4,10 @@ require __DIR__.'/auth.php';
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\LibraryController;
+use App\Http\Controllers\GenreController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,6 +23,11 @@ Route::middleware('auth')->prefix('profile')->name('profile.')->group(function (
     Route::put('/password', [ProfileController::class, 'updatePassword'])->name('password');
     Route::delete('/', [ProfileController::class, 'destroy'])->name('destroy');
 });
+
+Route::resource('books', BookController::class)->only(['index', 'show']);
+Route::resource('libraries', LibraryController::class)->only(['index', 'show']);
+Route::resource('authors', AuthorController::class)->only(['show']);
+Route::resource('genres', GenreController::class)->only(['show']);
 
 
 /*Route::get('/scanner', function () {
