@@ -2,36 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Authors;
-use Illuminate\Http\Request;
-use App\Models\Genres;
+use App\Services\KonyvtarApi;
 
 class GenreController extends Controller
 {
+    public function __construct(private KonyvtarApi $api)
+    {
+    }
+
     public function index()
     {
-        $genres = Genres::all();
+        $genres = $this->api->all('genres');
+
         return view('genres.index', compact('genres'));
     }
 
-    public function show(Genres $genre)
+    public function show(string $genre)
     {
-        $genre->load(['books' => fn ($q) => $q->orderBy('title'), 'books.author']);
+        // The API has no GET genres/{id}, so find the genre in the list.
+        $found = $this->api->all('genres')->firstWhere('id', $genre);
 
-        return view('genres.show', compact('genre'));
-    }
-    public function edit(Request $request)
-    {
+        abort_if($found === null, 404);
 
-    }
+        $found->books = $this->api->all('books', ['genre_id' => $found->id])
+            ->sortBy('title', SORT_NATURAL | SORT_FLAG_CASE)
+            ->values();
 
-    public function update(Request $request)
-    {
-
-    }
-
-    public function destroy(Request $request)
-    {
-
+        return view('genres.show', ['genre' => $found]);
     }
 }

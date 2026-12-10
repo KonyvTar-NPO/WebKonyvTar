@@ -2,34 +2,33 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Authors;
-use Illuminate\Http\Request;
+use App\Services\KonyvtarApi;
 
 class AuthorController extends Controller
 {
+    public function __construct(private KonyvtarApi $api)
+    {
+    }
+
     public function index()
     {
-        $authors = Authors::all();
+        $authors = $this->api->all('authors');
+
         return view('authors.index', compact('authors'));
     }
 
-    public function show(Authors $author)
+    public function show(string $author)
     {
-        $author->load(['books' => fn ($q) => $q->orderBy('title'), 'books.genre']);
+        $author = $this->api->item($this->api->get("authors/{$author}"));
+
+        // Use the books embedded in the author if the API sends them,
+        // otherwise ask the book list for this author's books.
+        $books = isset($author->books)
+            ? collect($author->books)
+            : $this->api->all('books', ['author_id' => $author->id]);
+
+        $author->books = $books->sortBy('title', SORT_NATURAL | SORT_FLAG_CASE)->values();
+
         return view('authors.show', compact('author'));
-    }
-    public function edit(Request $request)
-    {
-
-    }
-
-    public function update(Request $request)
-    {
-
-    }
-
-    public function destroy(Request $request)
-    {
-
     }
 }

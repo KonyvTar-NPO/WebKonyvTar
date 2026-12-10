@@ -36,12 +36,14 @@
                                 </a>
                             </h2>
 
-                            @if($book->author)
+                            @if($book->authors)
                                 <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                    <a href="{{ route('authors.show', $book->author) }}"
-                                       class="relative z-10 text-blue-600 dark:text-blue-400 hover:underline">
-                                        {{ $book->author->name }}
-                                    </a>
+                                    @foreach($book->authors as $author)
+                                            <a href="{{ route('authors.show', $author->id) }}"
+                                               class="relative z-10 text-blue-600 dark:text-blue-400 hover:underline">
+                                                {{ $author->name }}
+                                            </a>
+                                    @endforeach
                                 </p>
                             @endif
 
@@ -52,12 +54,14 @@
                                 <div><dt class="inline font-medium">ISBN:</dt> <dd class="inline">{{ $book->isbn }}</dd></div>
                             </dl>
 
-                            @if($book->genre)
+                            @if($book->genres)
                                 <div class="mt-4">
-                                    <a href="{{ route('genres.show', $book->genre) }}"
-                                       class="relative z-10 inline-block px-2.5 py-0.5 text-xs font-medium rounded-full bg-blue-100 text-blue-800 hover:bg-blue-200 dark:bg-blue-900 dark:text-blue-200 dark:hover:bg-blue-800">
-                                        {{ $book->genre->name }}
-                                    </a>
+                                    @foreach($book->genres as $genre)
+                                        <a href="{{ route('genres.show', $genre->id) }}"
+                                           class="relative z-10 inline-block px-2.5 py-0.5 text-xs font-medium rounded-full bg-blue-100 text-blue-800 hover:bg-blue-200 dark:bg-blue-900 dark:text-blue-200 dark:hover:bg-blue-800">
+                                            {{ $genre->genre }}
+                                        </a>
+                                    @endforeach
                                 </div>
                             @endif
                         </article>

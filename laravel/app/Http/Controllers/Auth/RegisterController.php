@@ -3,42 +3,44 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Models\UserSession;
+use App\Services\KonyvtarApi;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Password;
 
 class RegisterController extends Controller
 {
+    public function __construct(private KonyvtarApi $api)
+    {
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $request->merge(['email' => Str::lower(trim((string) $request->input('email')))]);
 
-        $data = $request->validate([
-            'first_name' => ['required', 'string', 'max:255'],
-            'last_name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'phone_number' => ['nullable', 'string', 'max:32'],
-            'password' => ['required', 'confirmed', Password::defaults()],
-            'gdpr_accepted' => ['accepted'],
+        // Validation (unique email, password rules, GDPR) is done by the API;
+        // its 422 errors come back as normal form errors.
+        $payload = $request->only([
+            'first_name',
+            'last_name',
+            'email',
+            'phone_number',
+            'password',
+            'password_confirmation',
+            'gdpr_accepted',
         ]);
 
-        $user = User::create([
-            'first_name' => $data['first_name'],
-            'last_name' => $data['last_name'],
-            'email' => $data['email'],
-            'phone_number' => $data['phone_number'] ?? null,
-            'password_hash' => $data['password'], // hashed by the model cast
-            'gdpr_accepted' => true,
-            'gdpr_accepted_at' => now(),
-        ]);
+        $json = $this->api->post('auth/register', $payload);
 
-        Auth::login($user);
-        $request->session()->regenerate();
-        UserSession::startFor($request, $user);
+        // If register doesn't return a token, log in with the same credentials.
+        if (! $this->api->hasToken($json)) {
+            $json = $this->api->post('auth/login', [
+                'email' => $payload['email'],
+                'password' => $payload['password'] ?? '',
+            ]);
+        }
+
+        $this->api->startSession($json);
 
         return redirect('/');
     }

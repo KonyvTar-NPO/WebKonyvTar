@@ -2,26 +2,25 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Services\KonyvtarApi;
 
 class LibraryController extends Controller
 {
+    public function __construct(private KonyvtarApi $api)
+    {
+    }
+
     public function index()
     {
-        return view('libraries.index');
-    }
-    public function edit(Request $request)
-    {
+        $libraries = $this->api->all('libraries');
 
+        return view('libraries.index', compact('libraries'));
     }
 
-    public function update(Request $request)
+    public function show(string $library)
     {
+        $library = $this->api->item($this->api->get("libraries/{$library}"));
 
-    }
-
-    public function destroy(Request $request)
-    {
-
+        return view('libraries.show', compact('library'));
     }
 }

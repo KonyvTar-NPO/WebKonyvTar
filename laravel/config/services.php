@@ -14,6 +14,10 @@ return [
     |
     */
 
+    'konyvtar_api' => [
+        'url' => env('KONYVTAR_API_URL'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

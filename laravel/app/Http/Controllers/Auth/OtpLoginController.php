@@ -3,22 +3,20 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Models\UserSession;
+use App\Services\KonyvtarApi;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class OtpLoginController extends Controller
 {
-    private const CODE_TTL_MINUTES = 10;
+    public function __construct(private KonyvtarApi $api)
+    {
+    }
 
-    /** Step 1: email a one-time code. The response is identical whether or not the account exists. */
+    /** Step 1: ask the API to email a one-time code. Same response whether or not the account exists. */
     public function send(Request $request): RedirectResponse
     {
         $data = $request->validate(['email' => ['required', 'email']]);
@@ -33,22 +31,7 @@ class OtpLoginController extends Controller
         }
         RateLimiter::hit($key, 600);
 
-        $user = User::where('email', $email)->where('status', 'active')->first();
-
-        if ($user) {
-            $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-
-            $user->loginOtpTokens()->delete();
-            $user->loginOtpTokens()->create([
-                'token' => Hash::make($code),
-                'expires_at' => now()->addMinutes(self::CODE_TTL_MINUTES),
-            ]);
-
-            Mail::raw(
-                "A KönyvTár belépési kódod: {$code}\n\nA kód ".self::CODE_TTL_MINUTES." percig érvényes. Ha nem te kérted, hagyd figyelmen kívül ezt a levelet.",
-                fn ($message) => $message->to($user->email)->subject('KönyvTár belépési kód')
-            );
-        }
+        $this->api->post('auth/otp/request', ['email' => $email]);
 
         // otp_email makes the login dialog show the "enter code" step
         return back()
@@ -56,7 +39,7 @@ class OtpLoginController extends Controller
             ->withInput(['_form' => 'login']);
     }
 
-    /** Step 2: check the code. */
+    /** Step 2: the API checks the code and returns a token. */
     public function verify(Request $request): RedirectResponse
     {
         $email = Str::lower(trim((string) $request->input('email')));
@@ -79,30 +62,23 @@ class OtpLoginController extends Controller
             ]);
         }
 
-        $user = User::where('email', $email)->where('status', 'active')->first();
-
-        $token = $user?->loginOtpTokens()
-            ->where('expires_at', '>', now())
-            ->latest('id')
-            ->first();
-
-        if (! $user || ! $token || ! Hash::check($data['code'], $token->token)) {
+        try {
+            $json = $this->api->post('auth/otp/verify', [
+                'email' => $email,
+                'code' => $data['code'],
+            ]);
+        } catch (ValidationException $e) {
             RateLimiter::hit($key, 600);
 
-            throw ValidationException::withMessages([
-                'code' => 'Hibás vagy lejárt kód.',
-            ]);
+            throw $e;
         }
 
-        $user->loginOtpTokens()->delete(); // single use
         RateLimiter::clear($key);
         $request->session()->forget('otp_email');
 
-        Auth::login($user);
-        $request->session()->regenerate();
-        UserSession::startFor($request, $user);
+        $this->api->startSession($json);
 
         return redirect()->intended('/')
-            ->with('status', 'Üdv újra, '.Auth::user()->first_name.'!');
+            ->with('status', 'Üdv újra, '.session('api_user.first_name').'!');
     }
 }
